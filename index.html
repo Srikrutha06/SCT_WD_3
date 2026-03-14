@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe — Task 03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Soft background blobs -->
+  <div class="deco-shape deco-shape--1"></div>
+  <div class="deco-shape deco-shape--2"></div>
+
+  <main class="app">
+
+    <!-- ── HEADER ── -->
+    <header class="top-bar">
+      <div class="tag">Task 03</div>
+      <h1 class="title">TIC<span class="dot">·</span>TAC<span class="dot">·</span>TOE</h1>
+      <div class="tag" style="text-align:right">2026</div>
+    </header>
+
+    <!-- ── MODE TOGGLE ── -->
+    <div class="mode-bar">
+      <button class="mode-btn active" data-mode="pvp">👥 2 Players</button>
+      <button class="mode-btn" data-mode="cpu">🤖 vs CPU</button>
+    </div>
+
+    <!-- ── SCOREBOARD ── -->
+    <div class="scoreboard">
+      <div class="score-card score-card--x" id="scoreX">
+        <div class="score-sym">X</div>
+        <div class="score-label" id="labelX">Player 1</div>
+        <div class="score-num" id="numX">0</div>
+      </div>
+      <div class="score-divider">
+        <div class="draw-count" id="drawCount">0</div>
+        <div class="draw-label">Draws</div>
+      </div>
+      <div class="score-card score-card--o" id="scoreO">
+        <div class="score-sym">O</div>
+        <div class="score-label" id="labelO">Player 2</div>
+        <div class="score-num" id="numO">0</div>
+      </div>
+    </div>
+
+    <!-- ── STATUS ── -->
+    <div class="status-bar">
+      <span class="status-text" id="statusText">Player X's turn</span>
+      <div class="turn-indicator">
+        <span class="turn-dot turn-dot--x active" id="dotX"></span>
+        <span class="turn-dot turn-dot--o" id="dotO"></span>
+      </div>
+    </div>
+
+    <!-- ── BOARD ── -->
+    <div class="board" id="board">
+      <button class="cell" data-index="0"></button>
+      <button class="cell" data-index="1"></button>
+      <button class="cell" data-index="2"></button>
+      <button class="cell" data-index="3"></button>
+      <button class="cell" data-index="4"></button>
+      <button class="cell" data-index="5"></button>
+      <button class="cell" data-index="6"></button>
+      <button class="cell" data-index="7"></button>
+      <button class="cell" data-index="8"></button>
+      <svg class="win-line-svg" id="winLineSvg" viewBox="0 0 3 3" preserveAspectRatio="none">
+        <line id="winLine" x1="0" y1="0" x2="0" y2="0"
+              stroke="currentColor" stroke-width="0.13" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- ── BUTTONS ── -->
+    <div class="actions">
+      <button class="btn-action btn-reset" id="btnReset">New Game</button>
+      <button class="btn-action btn-clear" id="btnClear">Clear Score</button>
+    </div>
+
+  </main>
+
+  <!-- ── RESULT OVERLAY ── -->
+  <div class="overlay" id="overlay">
+    <div class="overlay-card">
+      <div class="overlay-emoji" id="overlayEmoji">🎉</div>
+      <div class="overlay-title" id="overlayTitle">Player X Wins!</div>
+      <div class="overlay-sub" id="overlaySub">Well played</div>
+      <button class="btn-action btn-play-again" id="btnPlayAgain">Play Again</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
